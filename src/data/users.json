@@ -1,0 +1,36 @@
+{
+  "users": [
+    {
+      "id": "1",
+      "email": "energiariskfree@gmail.com",
+      "password": "$2b$12$G/nz5Cibi5P4HenuakZML.MJjQeUhGHEV72frY6gZ/k3E.qTZ8w2q",
+      "name": "Amministratore",
+      "role": "admin",
+      "agency": {
+        "id": "1",
+        "name": "Risk Free Tech",
+        "hubId": "hub1"
+      },
+      "emailVerified": true,
+      "forcePasswordReset": false,
+      "verificationToken": null,
+      "verificationTokenExpires": null
+    },
+    {
+      "id": "2",
+      "email": "new.user@example.com",
+      "password": "$2b$12$TEMPORARYHASHEXAMPLE..............",
+      "name": "New User - Pending Activation",
+      "role": "user",
+      "agency": {
+        "id": "agency2",
+        "name": "New Agency",
+        "hubId": "hubX"
+      },
+      "emailVerified": false,
+      "forcePasswordReset": true,
+      "verificationToken": "randomGeneratedToken123",
+      "verificationTokenExpires": "2023-12-31T23:59:59Z"
+    }
+  ]
+} 

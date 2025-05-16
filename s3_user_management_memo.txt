@@ -1,0 +1,67 @@
+## Memo: S3-Based User Management Strategy for users.json on Vercel
+
+This document outlines a strategy to manage the `users.json` file dynamically when the application is deployed on Vercel, using AWS S3 for storage and AWS SES for email notifications.
+
+**Core Problem:** Vercel deployments have a read-only filesystem, so `users.json` cannot be modified directly by API routes if it's part of the deployment bundle.
+
+**Proposed Solution:**
+
+1.  **External Storage for `users.json`:**
+    *   Store the `users.json` file in an **AWS S3 bucket**.
+    *   Vercel API routes (e.g., Next.js API routes) will fetch this file from S3 for reading user data and write it back to S3 after any modifications.
+
+2.  **`users.json` Structure Enhancements:**
+    *   Add the following fields to user objects to manage email verification and forced password resets:
+        *   `emailVerified` (boolean): Tracks if the user's email has been verified.
+        *   `forcePasswordReset` (boolean): If true, the user must reset their password upon their next login.
+        *   `verificationToken` (string/null): A unique token sent to the user's email for verification.
+        *   `verificationTokenExpires` (timestamp/null): Expiry date/time for the `verificationToken`.
+
+3.  **Vercel Environment Variables (Secrets):**
+    *   Store AWS credentials (access key, secret key with permissions for S3 and SES) and the S3 bucket/object name securely as environment variables in your Vercel project settings.
+
+4.  **Workflow for New User Activation & Management:**
+
+    *   **Manual User Addition (Initial Phase):**
+        1.  Admin manually edits a local copy of `users.json`:
+            *   Assign a unique ID.
+            *   Set user's email, name, role.
+            *   Generate and store a **temporary hashed password**.
+            *   Set `emailVerified: false`, `forcePasswordReset: true`.
+            *   Generate and store a `verificationToken` and `verificationTokenExpires`.
+        2.  Admin manually uploads the updated `users.json` to the S3 bucket.
+
+    *   **First Login & Email Verification (via Vercel API Routes):**
+        *   **Login API Route (`/api/auth/login`):**
+            *   Fetches `users.json` from S3.
+            *   Verifies temporary password.
+            *   If `emailVerified` is false:
+                *   Sends/resends a verification email (via AWS SES) with a link like `yourdomain.com/verify-email?token=UNIQUE_TOKEN`.
+                *   Prompts user to check email.
+            *   If `emailVerified` is true and `forcePasswordReset` is true:
+                *   Redirects user to a "Reset Password" page.
+            *   If `emailVerified` is true and `forcePasswordReset` is false:
+                *   Successful login; issue session token/cookie.
+        *   **Email Verification API Route (`/api/auth/verify-email`):**
+            *   Receives token from the clicked email link.
+            *   Fetches `users.json` from S3.
+            *   Validates `verificationToken`.
+            *   If valid: Updates user object (`emailVerified: true`, clears token fields), writes updated `users.json` to S3.
+            *   Redirects user to "Reset Password" page.
+        *   **Password Reset API Route (`/api/auth/reset-password`):**
+            *   User submits their new password.
+            *   Fetches `users.json` from S3.
+            *   Hashes new password.
+            *   Updates user object (new `password`, `forcePasswordReset: false`), writes updated `users.json` to S3.
+            *   Successful login; issue session token/cookie.
+
+5.  **Email Sending:**
+    *   Use **AWS Simple Email Service (SES)** for sending verification and password reset emails.
+    *   Trigger email sending from Vercel API routes using the AWS SDK.
+
+6.  **Key Considerations:**
+    *   **Concurrency/Race Conditions on S3:** Simultaneous updates to `users.json` could lead to data loss. For low-traffic, this might be acceptable initially. For more robustness, consider optimistic locking (versioning the JSON) or using a database service (e.g., AWS DynamoDB, Vercel KV, Vercel Postgres).
+    *   **Admin Management:** Manual JSON editing and S3 uploads are not scalable. Plan for a simple admin interface eventually.
+    *   **Security:** Ensure secure handling of AWS credentials and temporary passwords.
+
+This approach allows for dynamic user data management while leveraging Vercel's serverless environment and your existing AWS infrastructure. 

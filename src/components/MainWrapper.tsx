@@ -1,0 +1,12 @@
+"use client";
+import { usePathname } from 'next/navigation';
+
+export default function MainWrapper({ children }: { children: React.ReactNode }) {
+  const pathname = usePathname();
+  const isEnergyCompanion = pathname === '/riskfree/energycompanion';
+  return (
+    <main className={isEnergyCompanion ? '' : 'container mx-auto px-4 py-8'}>
+      {children}
+    </main>
+  );
+} 
