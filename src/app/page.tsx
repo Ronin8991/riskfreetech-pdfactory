@@ -103,7 +103,7 @@ export default function HomePage() {
                         <p className="text-sm text-default-500">Flussi di lavoro connessi ed efficienti.</p>
                     </CardHeader>
                     <CardBody className="px-6 pb-6 text-center">
-                        <p>Colleghiamo i tuoi sistemi esistenti e sviluppiamo API per garantire un flusso di dati continuo e un'operatività senza interruzioni.</p>
+                        <p>Colleghiamo i tuoi sistemi esistenti e sviluppiamo API per garantire un flusso di dati continuo e un&apos;operatività senza interruzioni.</p>
                     </CardBody>
                 </Card>
             </div>
