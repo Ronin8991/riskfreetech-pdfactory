@@ -73,6 +73,7 @@ export async function validateUser(
   }
 
   // Don't return the password
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
   const { password: _, ...userWithoutPassword } = user;
   return userWithoutPassword;
 } 

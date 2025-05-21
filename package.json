@@ -10,7 +10,7 @@
     "lint": "next lint"
   },
   "dependencies": {
-    "@nextui-org/react": "^2.6.11",
+    "@heroui/react": "^2.7.0",
     "@prisma/client": "^6.8.2",
     "bcryptjs": "^3.0.2",
     "framer-motion": "^12.12.1",

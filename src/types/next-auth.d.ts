@@ -1,5 +1,5 @@
 import { DefaultSession } from "next-auth";
-import { JWT } from "next-auth/jwt";
+// import { JWT } from "next-auth/jwt"; // Removed unused import
 
 declare module "next-auth" {
   interface Session {

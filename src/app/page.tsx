@@ -1,17 +1,17 @@
 'use client';
 
-import { Card, CardHeader, CardBody, CardFooter, Button, Input, Textarea, Divider, Link } from "@nextui-org/react";
+import { Card, CardHeader, CardBody, Button, Input, Textarea, Divider, Link } from "@heroui/react";
 import { BriefcaseIcon, LightbulbIcon, ZapIcon } from 'lucide-react';
 import Image from 'next/image';
 
 // Simple SVG Logo for RiskFreeTech - Can be replaced with a more complex one or an Image component later
-const RiskFreeTechLogo = () => (
-  <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-    <path d="M12 2L2 7l10 5 10-5-10-5z"/>
-    <path d="M2 17l10 5 10-5"/>
-    <path d="M2 12l10 5 10-5"/>
-  </svg>
-);
+// const RiskFreeTechLogo = () => (
+//   <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+//     <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+//     <path d="M2 17l10 5 10-5"/>
+//     <path d="M2 12l10 5 10-5"/>
+//   </svg>
+// );
 
 const HeaderNavigation = () => (
   <nav className="container mx-auto px-6 py-3 text-center md:text-right">

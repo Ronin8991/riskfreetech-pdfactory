@@ -3,8 +3,10 @@
 import { useSession } from 'next-auth/react';
 import { useRouter } from 'next/navigation';
 import { useEffect } from 'react';
-import { Card, CardBody, CardHeader } from '@nextui-org/react';
+import { Card, CardBody, CardHeader } from '@heroui/react';
 import { use } from 'react';
+import Link from 'next/link';
+import Image from 'next/image';
 
 export default function AgencyHubPage({ params }: { params: Promise<{ agencyName: string }> }) {
   const { agencyName } = use(params);
@@ -93,10 +95,10 @@ export default function AgencyHubPage({ params }: { params: Promise<{ agencyName
           {/* Preventivatore Button */}
           {normalizedAgencyName === 'riskfree' && (
             <div className="flex justify-center mt-4">
-              <a href="/riskfree/energycompanion" className="flex items-center gap-2 bg-[#2C3E50] hover:bg-[#34495E] text-white px-6 py-3 rounded-lg shadow transition-colors font-semibold text-lg">
-                <img src="/preventivatore_logo.png" alt="Preventivatore Logo" className="w-6 h-6" />
+              <Link href="/riskfree/energycompanion" className="flex items-center gap-2 bg-[#2C3E50] hover:bg-[#34495E] text-white px-6 py-3 rounded-lg shadow transition-colors font-semibold text-lg">
+                <Image src="/preventivatore_logo.png" alt="Preventivatore Logo" width={24} height={24} className="w-6 h-6" />
                 Preventivatore
-              </a>
+              </Link>
             </div>
           )}
         </CardBody>
