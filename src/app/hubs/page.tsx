@@ -3,7 +3,7 @@
 import { useSession } from 'next-auth/react';
 import { useRouter } from 'next/navigation';
 import { useEffect } from 'react';
-import { Card, CardBody, CardHeader, Button } from '@nextui-org/react';
+import { Card, CardBody, CardHeader, Button } from '@heroui/react';
 import Link from 'next/link';
 
 export default function HubsPage() {
@@ -46,7 +46,7 @@ export default function HubsPage() {
                 <Button 
                   color="primary" 
                   size="sm"
-                  onClick={e => {
+                  onClick={(e: React.MouseEvent) => {
                     e.preventDefault();
                     e.stopPropagation();
                     router.push(`/${hub.name.toLowerCase().replace(/\s+/g, '')}/manage`);
