@@ -19,7 +19,9 @@ export default function AgencyHubPage({ params }: { params: Promise<{ agencyName
     } else if (status === 'authenticated') {
       // Allow access if user is admin or if the hub matches their agency
       const isAdmin = session?.user?.role === 'admin';
-      const isUserHub = session?.user?.agency?.name?.toLowerCase() === agencyName.toLowerCase();
+      const sessionAgencyNameNormalized = session?.user?.agency?.name?.toLowerCase().replace(/\s+/g, '');
+      const urlAgencyNameNormalized = agencyName.toLowerCase().replace(/\s+/g, '');
+      const isUserHub = sessionAgencyNameNormalized === urlAgencyNameNormalized;
       
       if (!isAdmin && !isUserHub) {
         router.push('/');
