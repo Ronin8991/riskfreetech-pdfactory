@@ -1,8 +1,9 @@
 'use client';
 
 import { useSession, signOut } from 'next-auth/react';
-import { Button, Navbar, NavbarBrand, NavbarContent, NavbarItem, Link } from '@heroui/react';
+import { Button, Navbar, NavbarBrand, NavbarContent, NavbarItem, Link, Dropdown, DropdownTrigger, DropdownMenu, DropdownItem } from '@heroui/react';
 import Image from 'next/image';
+import { UserIcon, MenuIcon } from 'lucide-react';
 
 export default function Navigation() {
   const { data: session } = useSession();
@@ -10,6 +11,9 @@ export default function Navigation() {
   const getAgencyUrl = (agencyName: string) => {
     return `/${agencyName.toLowerCase().replace(/\s+/g, '')}`;
   };
+
+  const dropdownMenuClass = "bg-[#2C3E50] text-white relative right-[5px]"; // Class for dropdown background, text, and 1px left shift
+  const dropdownItemClass = "text-white hover:bg-gray-600 px-3 py-1.5 rounded-md transition-colors block w-full text-left"; // Class for dropdown items
 
   return (
     <Navbar className="sticky top-0 z-50 bg-[#2C3E50] text-white py-2">
@@ -22,42 +26,59 @@ export default function Navigation() {
             height={32}
             className="object-contain"
           />
-          <span>Home</span>
+          <span>Risk Free Technologies</span>
         </Link>
       </NavbarBrand>
       <NavbarContent justify="end" className="gap-4">
         {session ? (
           <>
-            <NavbarItem>
-              <span className="text-sm text-gray-200">
-                Ciao, {session.user?.name}
-              </span>
-            </NavbarItem>
-            {session.user?.role === 'admin' ? (
-              <NavbarItem>
-                <Link href="/hubs" className="text-white hover:bg-gray-600 px-3 py-1.5 rounded-md transition-colors">
-                  Admin Hub
-                </Link>
-              </NavbarItem>
-            ) : (
-              <NavbarItem>
-                <Link 
-                  href={getAgencyUrl(session.user?.agency?.name || '')} 
-                  className="text-white hover:bg-gray-600 px-3 py-1.5 rounded-md transition-colors"
-                >
-                  {session.user?.agency?.name} Hub
-                </Link>
-              </NavbarItem>
-            )}
-            <NavbarItem>
-              <Button 
-                variant="flat"
-                onClick={() => signOut()}
-                className="text-white hover:bg-gray-600 px-3 py-1.5 rounded-md transition-colors"
-              >
-                Logout
-              </Button>
-            </NavbarItem>
+            <Dropdown>
+              <DropdownTrigger>
+                <Button isIconOnly variant="light" className="text-white">
+                  <UserIcon size={24} />
+                </Button>
+              </DropdownTrigger>
+              <DropdownMenu aria-label="User Info" className={dropdownMenuClass}>
+                <DropdownItem key="user_info" isReadOnly className="cursor-default">
+                  <div className="font-semibold px-3 py-1.5">Utente autenticato come: {session.user?.name}</div>
+                  <div className="text-sm px-3 py-1.5">Ruolo: {session.user?.role}</div>
+                </DropdownItem>
+              </DropdownMenu>
+            </Dropdown>
+            <Dropdown>
+              <DropdownTrigger>
+                <Button isIconOnly variant="light" className="text-white">
+                  <MenuIcon size={24} />
+                </Button>
+              </DropdownTrigger>
+              <DropdownMenu aria-label="User Actions" className={dropdownMenuClass}>
+                {session.user?.role === 'admin' ? (
+                  <DropdownItem key="admin_hub">
+                    <Link href="/hubs" className={dropdownItemClass}>
+                      Admin Hub
+                    </Link>
+                  </DropdownItem>
+                ) : (
+                  <DropdownItem key="agency_hub">
+                    <Link 
+                      href={getAgencyUrl(session.user?.agency?.name || '')} 
+                      className={dropdownItemClass}
+                    >
+                      {session.user?.agency?.name} Hub
+                    </Link>
+                  </DropdownItem>
+                )}
+                <DropdownItem key="logout">
+                  <Button 
+                    variant="light"
+                    onClick={() => signOut()}
+                    className={dropdownItemClass}
+                  >
+                    Logout
+                  </Button>
+                </DropdownItem>
+              </DropdownMenu>
+            </Dropdown>
           </>
         ) : (
           <NavbarItem>

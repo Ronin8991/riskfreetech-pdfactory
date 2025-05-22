@@ -19,7 +19,6 @@ const HeaderNavigation = () => (
       <li><Link href="#hero" size="sm" color="foreground">Home</Link></li>
       <li><Link href="#about" size="sm" color="foreground">Chi Siamo</Link></li>
       <li><Link href="#services" size="sm" color="foreground">Servizi</Link></li>
-      <li><Link href="#contact" size="sm" color="foreground">Contatti</Link></li>
       <li><Link href="/login" size="sm" color="primary" className="font-semibold">Area Clienti</Link></li>
     </ul>
   </nav>
@@ -129,38 +128,6 @@ export default function HomePage() {
 
         <Divider className="my-12" />
         */}
-        
-        {/* Contact Section */}
-        <section id="contact" className="py-12 scroll-mt-20">
-            <h2 className="text-4xl font-semibold text-center mb-12 text-primary">Contattaci</h2>
-            <Card className="max-w-3xl mx-auto shadow-lg">
-                <CardBody className="p-6 md:p-8">
-                    <form className="grid grid-cols-1 gap-6">
-                        <div className="flex flex-col gap-2">
-                            <label className="text-sm font-medium">Nome Completo</label>
-                            <Input isRequired placeholder="Es. Mario Rossi" />
-                        </div>
-                        <div className="flex flex-col gap-2">
-                            <label className="text-sm font-medium">Indirizzo Email</label>
-                            <Input isRequired type="email" placeholder="Es. mario.rossi@esempio.com" />
-                        </div>
-                        <div className="flex flex-col gap-2">
-                            <label htmlFor="messaggio" className="text-sm font-medium">Il Tuo Messaggio</label>
-                            <Textarea
-                                id="messaggio"
-                                isRequired
-                                placeholder="Scrivi qui la tua richiesta o domanda..."
-                                minRows={5}
-                                className="resize-none"
-                            />
-                        </div>
-                        <Button color="primary" type="submit" size="lg" className="mt-4 w-full" variant="shadow">
-                            Invia Messaggio
-                        </Button>
-                    </form>
-                </CardBody>
-            </Card>
-        </section>
       </main>
 
       {/* Footer */}
@@ -186,7 +153,6 @@ export default function HomePage() {
                 <li><Link href="#hero" size="sm" color="foreground">Home</Link></li>
                 <li><Link href="#about" size="sm" color="foreground">Chi Siamo</Link></li>
                 <li><Link href="#services" size="sm" color="foreground">Servizi</Link></li>
-                <li><Link href="#contact" size="sm" color="foreground">Contatti</Link></li>
                 <li><Link href="/login" size="sm" color="primary" className="font-semibold">Area Clienti</Link></li>
               </ul>
             </div>
