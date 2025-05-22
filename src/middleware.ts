@@ -21,7 +21,7 @@ export async function middleware(req: NextRequest) {
       // For Auth.js v5+, it might be `authjs.session-token` or `__Secure-authjs.session-token`
       // For older next-auth v4, it was often `__Secure-next-auth.session-token`
       // Assuming a common secure prefix. Adjust if you know your specific cookie name.
-      cookieName: '__Secure-authjs.session-token', // Or `__Secure-next-auth.session-token` if using older next-auth
+      cookieName: 'next-auth.session-token', // Changed to match the actual cookie name observed
     };
   }
 
