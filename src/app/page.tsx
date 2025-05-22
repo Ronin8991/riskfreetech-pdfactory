@@ -1,6 +1,6 @@
 'use client';
 
-import { Card, CardHeader, CardBody, Button, Input, Textarea, Divider, Link } from "@heroui/react";
+import { Card, CardHeader, CardBody, Button, Divider, Link } from "@heroui/react";
 import { BriefcaseIcon, LightbulbIcon, ZapIcon } from 'lucide-react';
 import Image from 'next/image';
 
