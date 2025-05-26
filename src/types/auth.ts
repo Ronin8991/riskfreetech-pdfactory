@@ -22,12 +22,4 @@ export interface AuthState {
   error: string | null;
 }
 
-export interface LoginCredentials {
-  email: string;
-  password: string;
-}
-
-export interface Sales2AppAuthResponse {
-  token: string;
-  expiresIn: number;
-} 
+ 

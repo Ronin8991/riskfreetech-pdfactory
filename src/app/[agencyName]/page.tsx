@@ -94,13 +94,43 @@ export default function AgencyHubPage({ params }: { params: Promise<{ agencyName
               <p className="text-2xl">{currentHub?.stats.projects}</p>
             </div>
           </div>
-          {/* Preventivatore Button */}
+          {/* App Widgets for Risk Free */}
           {normalizedAgencyName === 'riskfree' && (
-            <div className="flex justify-center mt-4">
-              <Link href="/riskfree/energycompanion" className="flex items-center gap-2 bg-[#2C3E50] hover:bg-[#34495E] text-white px-6 py-3 rounded-lg shadow transition-colors font-semibold text-lg">
-                <Image src="/preventivatore_logo.png" alt="Preventivatore Logo" width={24} height={24} className="w-6 h-6" />
-                Preventivatore
-              </Link>
+            <div className="mt-6">
+              <h3 className="text-lg font-semibold mb-4">Applications</h3>
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                {/* Energy Companion Widget */}
+                <Link href="/riskfree/energycompanion" className="group">
+                  <Card className="h-32 hover:shadow-lg transition-shadow cursor-pointer bg-gradient-to-br from-blue-500 to-blue-600 text-white">
+                    <CardBody className="flex flex-col items-center justify-center text-center p-4">
+                      <Image 
+                        src="/preventivatore_logo.png" 
+                        alt="Energy Companion" 
+                        width={32} 
+                        height={32} 
+                        className="w-8 h-8 mb-2 group-hover:scale-110 transition-transform" 
+                      />
+                      <h4 className="font-semibold text-lg">Energy Companion</h4>
+                      <p className="text-sm opacity-90">Preventivatore energetico</p>
+                    </CardBody>
+                  </Card>
+                </Link>
+
+                {/* Sales Loader Widget */}
+                <Link href="/riskfree/loader" className="group">
+                  <Card className="h-32 hover:shadow-lg transition-shadow cursor-pointer bg-gradient-to-br from-green-500 to-green-600 text-white">
+                    <CardBody className="flex flex-col items-center justify-center text-center p-4">
+                      <div className="w-8 h-8 mb-2 group-hover:scale-110 transition-transform">
+                        <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={1.5} stroke="currentColor" className="w-8 h-8">
+                          <path strokeLinecap="round" strokeLinejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" />
+                        </svg>
+                      </div>
+                      <h4 className="font-semibold text-lg">Sales Loader</h4>
+                      <p className="text-sm opacity-90">Gestione vendite</p>
+                    </CardBody>
+                  </Card>
+                </Link>
+              </div>
             </div>
           )}
         </CardBody>
