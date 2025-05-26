@@ -1,7 +1,19 @@
 import NextAuth from "next-auth";
 import CredentialsProvider from "next-auth/providers/credentials";
 import { compare } from "bcryptjs";
-import users from "@/data/users.json";
+// import usersFromFile from "@/data/users.json"; // We will no longer use this
+import { DynamoDBClient } from "@aws-sdk/client-dynamodb";
+import { DynamoDBDocumentClient, GetCommand } from "@aws-sdk/lib-dynamodb";
+
+// Configure AWS DynamoDB Client
+const region = process.env.AWS_REGION || "your-default-region"; // Replace with your default region or ensure AWS_REGION is set
+const client = new DynamoDBClient({ region });
+const docClient = DynamoDBDocumentClient.from(client);
+const tableName = process.env.DYNAMODB_TABLE_NAME; // Ensure this is set in your environment variables
+
+if (!tableName) {
+  throw new Error("DYNAMODB_TABLE_NAME environment variable is not set.");
+}
 
 const handler = NextAuth({
   providers: [
@@ -16,25 +28,57 @@ const handler = NextAuth({
           throw new Error('Please enter both email and password');
         }
 
-        const user = users.users.find(user => user.email === credentials.email);
+        try {
+          const getParams = {
+            TableName: tableName,
+            Key: {
+              email: credentials.email, // Assuming 'email' is your Partition Key
+            },
+          };
 
-        if (!user) {
-          throw new Error('No user found with this email');
+          const { Item: user } = await docClient.send(new GetCommand(getParams));
+
+          if (!user) {
+            console.log("No user found with email:", credentials.email);
+            throw new Error('No user found with this email');
+          }
+
+          // Ensure the password from DB is user.passwordHash (or whatever you named it)
+          // and credentials.password is the plaintext password from the form
+          const isPasswordValid = await compare(credentials.password, user.passwordHash);
+
+          if (!isPasswordValid) {
+            console.log("Invalid password for user:", credentials.email);
+            throw new Error('Invalid password');
+          }
+          
+          // Reconstruct the agency object if stored as separate fields
+          const agencyData = user.agencyId && user.agencyName && user.agencyHubId ? {
+            id: user.agencyId,
+            name: user.agencyName,
+            hubId: user.agencyHubId,
+          } : user.agency; // Fallback to user.agency if it exists directly (for compatibility or different structures)
+
+
+          console.log("User authenticated:", user.email);
+          return {
+            id: user.userId, // Make sure your DynamoDB item has 'userId'
+            email: user.email,
+            name: user.name,
+            role: user.role,
+            agency: agencyData,
+            // Include any other fields you need in the session from the user object
+            // For example:
+            // emailVerified: user.emailVerified,
+            // forcePasswordReset: user.forcePasswordReset,
+          };
+        } catch (error) {
+          console.error("Error during authorization:", error);
+          // It's good practice to not reveal specific error details to the client
+          // For instance, whether the user was not found or password was incorrect can be a security risk
+          // A generic message is often better.
+          throw new Error('Authentication failed. Please check your credentials.');
         }
-
-        const isPasswordValid = await compare(credentials.password, user.password);
-
-        if (!isPasswordValid) {
-          throw new Error('Invalid password');
-        }
-
-        return {
-          id: user.id,
-          email: user.email,
-          name: user.name,
-          role: user.role,
-          agency: user.agency,
-        };
       }
     })
   ],
