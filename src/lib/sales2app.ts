@@ -1,5 +1,4 @@
 // Sales2App API Integration
-const SALES2APP_BASE_URL = 'https://app.sales2app.it/api/v1.0';
 
 export interface Sales2AppLoginResponse {
   authToken: string;
