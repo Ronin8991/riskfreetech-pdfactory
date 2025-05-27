@@ -74,19 +74,21 @@ export class Sales2AppAPI {
 
   public async login(username: string = 'cpiva', password: string = 'cpiva'): Promise<boolean> {
     try {
-      const response = await fetch(`${SALES2APP_BASE_URL}/${this.apiKey}/account/login`, {
+      const response = await fetch('/api/sales2app/login', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
         },
         body: JSON.stringify({
           username,
-          password
+          password,
+          apiKey: this.apiKey
         })
       });
 
       if (!response.ok) {
-        throw new Error(`HTTP error! status: ${response.status}`);
+        const errorData = await response.json();
+        throw new Error(errorData.error || `HTTP error! status: ${response.status}`);
       }
 
       const data: Sales2AppLoginResponse = await response.json();
@@ -106,7 +108,16 @@ export class Sales2AppAPI {
   public async logout(): Promise<void> {
     if (this.session?.authToken) {
       try {
-        await fetch(`${SALES2APP_BASE_URL}/${this.apiKey}/${this.session.authToken}/account/logout`);
+        await fetch('/api/sales2app/logout', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            authToken: this.session.authToken,
+            apiKey: this.apiKey
+          })
+        });
       } catch (error) {
         console.error('Sales2App logout error:', error);
       }
@@ -125,10 +136,11 @@ export class Sales2AppAPI {
     }
 
     try {
-      const response = await fetch(`${SALES2APP_BASE_URL}/${this.apiKey}/${authToken}/account/detail`);
+      const response = await fetch(`/api/sales2app/account/detail?apiKey=${this.apiKey}&authToken=${authToken}`);
       
       if (!response.ok) {
-        throw new Error(`HTTP error! status: ${response.status}`);
+        const errorData = await response.json();
+        throw new Error(errorData.error || `HTTP error! status: ${response.status}`);
       }
 
       const data = await response.json();
@@ -154,6 +166,9 @@ export class Sales2AppAPI {
 
     try {
       const queryParams = new URLSearchParams();
+      queryParams.append('apiKey', this.apiKey);
+      queryParams.append('authToken', authToken);
+      
       if (params) {
         Object.entries(params).forEach(([key, value]) => {
           if (value !== undefined) {
@@ -162,11 +177,12 @@ export class Sales2AppAPI {
         });
       }
 
-      const url = `${SALES2APP_BASE_URL}/${this.apiKey}/${authToken}/activities/list${queryParams.toString() ? '?' + queryParams.toString() : ''}`;
+      const url = `/api/sales2app/activities/list?${queryParams.toString()}`;
       const response = await fetch(url);
       
       if (!response.ok) {
-        throw new Error(`HTTP error! status: ${response.status}`);
+        const errorData = await response.json();
+        throw new Error(errorData.error || `HTTP error! status: ${response.status}`);
       }
 
       return await response.json();
@@ -187,6 +203,9 @@ export class Sales2AppAPI {
 
     try {
       const queryParams = new URLSearchParams();
+      queryParams.append('apiKey', this.apiKey);
+      queryParams.append('authToken', authToken);
+      
       if (params) {
         Object.entries(params).forEach(([key, value]) => {
           if (value !== undefined) {
@@ -195,11 +214,12 @@ export class Sales2AppAPI {
         });
       }
 
-      const url = `${SALES2APP_BASE_URL}/${this.apiKey}/${authToken}/customers/list${queryParams.toString() ? '?' + queryParams.toString() : ''}`;
+      const url = `/api/sales2app/customers/list?${queryParams.toString()}`;
       const response = await fetch(url);
       
       if (!response.ok) {
-        throw new Error(`HTTP error! status: ${response.status}`);
+        const errorData = await response.json();
+        throw new Error(errorData.error || `HTTP error! status: ${response.status}`);
       }
 
       return await response.json();
