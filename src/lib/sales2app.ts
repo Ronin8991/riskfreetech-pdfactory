@@ -14,7 +14,7 @@ export interface Sales2AppSession {
 
 export interface Sales2AppUser {
   // Define user structure based on API response
-  [key: string]: any;
+  [key: string]: unknown;
 }
 
 export class Sales2AppAPI {

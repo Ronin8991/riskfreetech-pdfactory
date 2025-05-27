@@ -1,6 +1,6 @@
 'use client';
 
-import React, { createContext, useContext, useEffect, useState, ReactNode } from 'react';
+import React, { createContext, useContext, useEffect, useState, useCallback, ReactNode } from 'react';
 import { sales2AppAPI, Sales2AppUser } from '@/lib/sales2app';
 
 interface Sales2AppContextType {
@@ -35,26 +35,18 @@ export function Sales2AppProvider({ children }: Sales2AppProviderProps) {
   const [error, setError] = useState<string | null>(null);
   const [sessionTimeRemaining, setSessionTimeRemaining] = useState('0m');
 
-  // Check authentication status on mount
-  useEffect(() => {
-    checkAuthStatus();
+  const refreshUserData = useCallback(async () => {
+    try {
+      const userData = await sales2AppAPI.getUserDetails();
+      setUser(userData);
+      setError(null);
+    } catch (err) {
+      console.error('Error fetching user data:', err);
+      setError('Failed to fetch user data');
+    }
   }, []);
 
-  // Update session time remaining every minute
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setSessionTimeRemaining(sales2AppAPI.getSessionTimeRemainingFormatted());
-      
-      // Auto-logout if session expired
-      if (!sales2AppAPI.isSessionValid() && isAuthenticated) {
-        handleLogout();
-      }
-    }, 60000); // Update every minute
-
-    return () => clearInterval(interval);
-  }, [isAuthenticated]);
-
-  const checkAuthStatus = async () => {
+  const checkAuthStatus = useCallback(async () => {
     setIsLoading(true);
     try {
       if (sales2AppAPI.isSessionValid()) {
@@ -71,18 +63,26 @@ export function Sales2AppProvider({ children }: Sales2AppProviderProps) {
     } finally {
       setIsLoading(false);
     }
-  };
+  }, [refreshUserData]);
 
-  const refreshUserData = async () => {
-    try {
-      const userData = await sales2AppAPI.getUserDetails();
-      setUser(userData);
-      setError(null);
-    } catch (err) {
-      console.error('Error fetching user data:', err);
-      setError('Failed to fetch user data');
-    }
-  };
+  // Check authentication status on mount
+  useEffect(() => {
+    checkAuthStatus();
+  }, [checkAuthStatus]);
+
+  // Update session time remaining every minute
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setSessionTimeRemaining(sales2AppAPI.getSessionTimeRemainingFormatted());
+      
+      // Auto-logout if session expired
+      if (!sales2AppAPI.isSessionValid() && isAuthenticated) {
+        handleLogout();
+      }
+    }, 60000); // Update every minute
+
+    return () => clearInterval(interval);
+  }, [isAuthenticated]);
 
   const handleLogin = async (): Promise<boolean> => {
     setIsLoading(true);

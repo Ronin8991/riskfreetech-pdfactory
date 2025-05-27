@@ -2,7 +2,7 @@
 
 import { useSession } from 'next-auth/react';
 import { useRouter } from 'next/navigation';
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useCallback } from 'react';
 import { Card, CardBody, CardHeader, Button, Chip, Divider } from '@heroui/react';
 import { useSales2App } from '@/contexts/Sales2AppContext';
 import { sales2AppAPI } from '@/lib/sales2app';
@@ -20,8 +20,8 @@ export default function LoaderPage() {
     logout: sales2AppLogout,
   } = useSales2App();
 
-  const [activities, setActivities] = useState<any[]>([]);
-  const [customers, setCustomers] = useState<any[]>([]);
+  const [activities, setActivities] = useState<unknown[]>([]);
+  const [customers, setCustomers] = useState<unknown[]>([]);
   const [loadingData, setLoadingData] = useState(false);
 
   useEffect(() => {
@@ -46,7 +46,7 @@ export default function LoaderPage() {
     }
   };
 
-  const loadInitialData = async () => {
+  const loadInitialData = useCallback(async () => {
     if (!sales2AppAuthenticated) return;
     
     setLoadingData(true);
@@ -63,13 +63,13 @@ export default function LoaderPage() {
     } finally {
       setLoadingData(false);
     }
-  };
+  }, [sales2AppAuthenticated]);
 
   useEffect(() => {
     if (sales2AppAuthenticated) {
       loadInitialData();
     }
-  }, [sales2AppAuthenticated]);
+  }, [sales2AppAuthenticated, loadInitialData]);
 
   if (status === 'loading' || sales2AppLoading) {
     return <div>Loading...</div>;
