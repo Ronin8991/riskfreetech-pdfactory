@@ -4,7 +4,7 @@ const SALES2APP_BASE_URL = 'https://app.sales2app.it/api/v1.0';
 
 export async function GET(
   request: NextRequest,
-  { params }: { params: { path: string[] } }
+  { params }: { params: Promise<{ path: string[] }> }
 ) {
   try {
     const { searchParams } = new URL(request.url);
@@ -22,8 +22,11 @@ export async function GET(
     searchParams.delete('apiKey');
     searchParams.delete('authToken');
 
+    // Await the params
+    const resolvedParams = await params;
+    
     // Reconstruct the path
-    const path = params.path.join('/');
+    const path = resolvedParams.path.join('/');
     const queryString = searchParams.toString();
     const url = `${SALES2APP_BASE_URL}/${apiKey}/${authToken}/${path}${queryString ? '?' + queryString : ''}`;
 
@@ -51,7 +54,7 @@ export async function GET(
 
 export async function POST(
   request: NextRequest,
-  { params }: { params: { path: string[] } }
+  { params }: { params: Promise<{ path: string[] }> }
 ) {
   try {
     const body = await request.json();
@@ -64,8 +67,11 @@ export async function POST(
       );
     }
 
+    // Await the params
+    const resolvedParams = await params;
+
     // Reconstruct the path
-    const path = params.path.join('/');
+    const path = resolvedParams.path.join('/');
     const url = `${SALES2APP_BASE_URL}/${apiKey}/${authToken}/${path}`;
 
     const response = await fetch(url, {
