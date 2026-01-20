@@ -1,174 +1,311 @@
-'use client';
+import Image from "next/image";
+import Link from "next/link";
 
-import { Card, CardHeader, CardBody, Button, Divider, Link } from "@heroui/react";
-import { BriefcaseIcon, LightbulbIcon, ZapIcon } from 'lucide-react';
-import Image from 'next/image';
+const demos = [
+  {
+    name: "QuickRead",
+    summary: "A fast reader for clean, focused content.",
+    status: "Live demo",
+    href: "https://quickread.nervapp.it",
+    cta: "Open demo",
+    external: true,
+  },
+  {
+    name: "Espo CRM (Demo)",
+    summary: "A simple workspace for contacts, leads, and tasks.",
+    status: "In preparation",
+    href: "#contact",
+    cta: "Request access",
+    external: false,
+  },
+  {
+    name: "FileFlow",
+    summary: "Take PDF, DOCX, or JPG files and convert, merge, split, reorder, or export them.",
+    status: "Concept demo",
+    href: "#contact",
+    cta: "Get updates",
+    external: false,
+  },
+];
 
-// Simple SVG Logo for RiskFreeTech - Can be replaced with a more complex one or an Image component later
-// const RiskFreeTechLogo = () => (
-//   <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-//     <path d="M12 2L2 7l10 5 10-5-10-5z"/>
-//     <path d="M2 17l10 5 10-5"/>
-//     <path d="M2 12l10 5 10-5"/>
-//   </svg>
-// );
-
-const HeaderNavigation = () => (
-  <nav className="container mx-auto px-6 py-3 text-center md:text-right">
-    <ul className="inline-flex space-x-4">
-      <li><Link href="#hero" size="sm" color="foreground">Home</Link></li>
-      <li><Link href="#about" size="sm" color="foreground">Chi Siamo</Link></li>
-      <li><Link href="#services" size="sm" color="foreground">Servizi</Link></li>
-      <li><Link href="/login" size="sm" color="primary" className="font-semibold">Area Clienti</Link></li>
-    </ul>
-  </nav>
-);
+const steps = [
+  {
+    title: "Listen first",
+    description: "We start by understanding your goals and the people you serve.",
+  },
+  {
+    title: "Shape the plan",
+    description: "We outline a path that keeps costs, time, and effort balanced.",
+  },
+  {
+    title: "Build together",
+    description: "We share progress early so you can guide the direction.",
+  },
+  {
+    title: "Grow with you",
+    description: "We keep refining as your needs evolve.",
+  },
+];
 
 export default function HomePage() {
-  const siteTitle = "Risk Free Technologies";
-  const siteSubtitle = "Soluzioni di automazione facili e immediate";
-  const bodyText = "Da appassionato di tecnologia e innovazione, io, Massimo Burigana, ho trasformato la mia vocazione in professione, diventando un esperto nello sviluppo di automazioni informatiche. Il mio percorso è stato forgiato all'interno di Risk-Free Consulting, una realtà altamente tecnologica che mi ha permesso di esplorare e padroneggiare le frontiere dell'automazione. Oggi, con Risk Free Technologies, l'obiettivo è ambizioso: distribuire la rivoluzione tecnologica su vasta scala. Crediamo fermamente che ogni attività, indipendentemente dal settore o dalle dimensioni, possa trarre enormi benefici dall'adozione di soluzioni intelligenti. Per questo, offriamo consulenze su misura, progettate per analizzare le esigenze specifiche di ogni cliente e implementare sistemi che non solo semplificano i processi, ma ne ottimizzano drasticamente l'efficienza, liberando risorse preziose e aprendo la strada a nuove opportunità di crescita.";
-
   return (
-    <div className="flex flex-col min-h-screen">
-      {/* Header Navigation */}
-      <HeaderNavigation />
-      {/* Main Content */}
-      <main className="flex-grow container mx-auto px-6 py-12">
-        {/* Hero Section */}
-        <section id="hero" className="text-center py-16">
-          <div className="flex flex-col items-center justify-center gap-4 mb-4">
-            <Image
-              src="/riskfreetech_logo.png"
-              alt="RiskFreeTech Logo"
-              width={100}
-              height={100}
-              className="object-contain"
-            />
-            <h1 className="text-5xl font-bold tracking-tight">{siteTitle}</h1>
+    <div className="min-h-screen gradient-wash">
+      <header className="relative overflow-hidden">
+        <div className="absolute inset-0 grid-fade opacity-70" aria-hidden="true" />
+        <div className="relative max-w-6xl mx-auto px-6 py-10">
+          <nav className="flex flex-wrap items-center justify-between gap-6">
+            <Link href="/" className="flex items-center gap-3">
+              <Image
+                src="/riskfreetech_logo.png"
+                alt="Risk Free Technologies"
+                width={48}
+                height={48}
+                className="rounded-full bg-white/80 p-1"
+              />
+              <div className="leading-tight">
+                <p className="text-sm uppercase tracking-[0.3em] text-slate-500">Risk Free</p>
+                <p className="text-lg font-semibold text-slate-900">Technologies</p>
+              </div>
+            </Link>
+            <div className="flex flex-wrap items-center gap-4 text-sm text-slate-600">
+              <a href="#vision" className="hover:text-slate-900 transition-colors">Vision</a>
+              <a href="#demos" className="hover:text-slate-900 transition-colors">Demos</a>
+              <a href="#approach" className="hover:text-slate-900 transition-colors">Approach</a>
+              <a href="#contact" className="rounded-full border border-slate-300 px-4 py-2 text-slate-700 hover:border-slate-500 hover:text-slate-900 transition-colors">
+                Let’s talk
+              </a>
+            </div>
+          </nav>
+
+          <div className="mt-16 grid gap-10 lg:grid-cols-[1.2fr_0.8fr] items-center">
+            <div className="fade-up">
+              <p className="text-xs uppercase tracking-[0.35em] text-slate-500">Digital foundations</p>
+              <h1 className="font-display text-4xl md:text-6xl text-slate-900 mt-4 leading-tight">
+                A calm, reliable base for your next big move.
+              </h1>
+              <p className="text-lg text-slate-600 mt-6 max-w-xl">
+                We design and build simple, thoughtful tools that help you move faster without losing control.
+                Clear processes, clean interfaces, and technology that stays out of the way.
+              </p>
+              <div className="mt-8 flex flex-wrap items-center gap-4">
+                <a
+                  href="#demos"
+                  className="rounded-full bg-teal-700 px-6 py-3 text-white text-sm font-semibold shadow-lg shadow-teal-700/20 hover:bg-teal-800 transition-colors"
+                >
+                  Explore demos
+                </a>
+                <a
+                  href="#contact"
+                  className="rounded-full border border-slate-400 px-6 py-3 text-sm font-semibold text-slate-700 hover:border-slate-700 hover:text-slate-900 transition-colors"
+                >
+                  Start a conversation
+                </a>
+              </div>
+              <div className="mt-10 grid gap-4 sm:grid-cols-3 text-sm text-slate-600">
+                <div className="rounded-2xl border border-slate-200 bg-white/70 p-4">
+                  Fast to launch
+                </div>
+                <div className="rounded-2xl border border-slate-200 bg-white/70 p-4">
+                  Easy to use
+                </div>
+                <div className="rounded-2xl border border-slate-200 bg-white/70 p-4">
+                  Built to last
+                </div>
+              </div>
+            </div>
+            <div className="fade-up-delay">
+              <div className="relative rounded-[28px] border border-slate-200 bg-white/80 p-6 shadow-2xl shadow-slate-900/10">
+                <div className="absolute -top-6 -right-6 h-24 w-24 rounded-full bg-amber-200/70 blur-2xl" aria-hidden="true" />
+                <div className="space-y-6">
+                  <div>
+                    <p className="text-xs uppercase tracking-[0.3em] text-slate-500">Mission</p>
+                    <p className="mt-3 text-lg text-slate-800">
+                      Turn ideas into clear, usable products that help people work better.
+                    </p>
+                  </div>
+                  <div className="h-px bg-slate-200" />
+                  <div>
+                    <p className="text-xs uppercase tracking-[0.3em] text-slate-500">Vision</p>
+                    <p className="mt-3 text-lg text-slate-800">
+                      A world where technology feels friendly, dependable, and human.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
           </div>
-          <p className="text-2xl text-default-500 mb-8">{siteSubtitle}</p>
-          <Button as={Link} href="#about" color="primary" size="lg" variant="shadow">
-            Scopri di più
-          </Button>
-        </section>
+        </div>
+      </header>
 
-        <Divider className="my-12" />
-
-        {/* About Section */}
-        <section id="about" className="py-12 scroll-mt-20">
-          <Card className="p-4 md:p-8 shadow-lg">
-            <CardHeader className="pb-4">
-              <h2 className="text-4xl font-semibold text-primary">La Nostra Storia</h2>
-            </CardHeader>
-            <CardBody className="pt-6">
-              <p className="text-default-700 leading-relaxed text-lg">
-                {bodyText}
-              </p>
-            </CardBody>
-          </Card>
-        </section>
-        
-        <Divider className="my-12" />
-
-        {/* Services Section */}
-        <section id="services" className="py-12 scroll-mt-20">
-            <h2 className="text-4xl font-semibold text-center mb-12 text-primary">I Nostri Servizi</h2>
-            <div className="grid md:grid-cols-3 gap-8">
-                <Card isHoverable className="shadow-md hover:shadow-xl transition-shadow">
-                    <CardHeader className="flex flex-col items-center text-center p-6">
-                        <BriefcaseIcon size={48} className="text-primary mb-3"/>
-                        <p className="text-xl font-semibold">Consulenza su Misura</p>
-                        <p className="text-sm text-default-500">Analisi e strategie personalizzate.</p>
-                    </CardHeader>
-                    <CardBody className="px-6 pb-6 text-center">
-                        <p>Identifichiamo le tue esigenze specifiche per offrirti soluzioni di automazione che portino risultati concreti e misurabili.</p>
-                    </CardBody>
-                </Card>
-                 <Card isHoverable className="shadow-md hover:shadow-xl transition-shadow">
-                    <CardHeader className="flex flex-col items-center text-center p-6">
-                         <ZapIcon size={48} className="text-primary mb-3"/>
-                        <p className="text-xl font-semibold">Sviluppo Applicazioni</p>
-                        <p className="text-sm text-default-500">Piattaforme performanti e intuitive.</p>
-                    </CardHeader>
-                    <CardBody className="px-6 pb-6 text-center">
-                        <p>Creiamo applicativi web e mobile moderni, scalabili e sicuri, pensati per ottimizzare i tuoi processi di business.</p>
-                    </CardBody>
-                </Card>
-                 <Card isHoverable className="shadow-md hover:shadow-xl transition-shadow">
-                    <CardHeader className="flex flex-col items-center text-center p-6">
-                        <LightbulbIcon size={48} className="text-primary mb-3" />
-                        <p className="text-xl font-semibold">Integrazione Sistemi</p>
-                        <p className="text-sm text-default-500">Flussi di lavoro connessi ed efficienti.</p>
-                    </CardHeader>
-                    <CardBody className="px-6 pb-6 text-center">
-                        <p>Colleghiamo i tuoi sistemi esistenti e sviluppiamo API per garantire un flusso di dati continuo e un&apos;operatività senza interruzioni.</p>
-                    </CardBody>
-                </Card>
+      <section id="vision" className="max-w-6xl mx-auto px-6 py-20">
+        <div className="grid gap-10 md:grid-cols-2 items-start">
+          <div>
+            <p className="text-xs uppercase tracking-[0.35em] text-slate-500">What we stand for</p>
+            <h2 className="font-display text-3xl md:text-4xl text-slate-900 mt-4">
+              Simple experiences that earn trust.
+            </h2>
+          </div>
+          <div className="space-y-6 text-slate-600 text-lg">
+            <p>
+              We focus on clarity. That means clean design, straightforward flows, and tools that feel familiar from day one.
+            </p>
+            <p>
+              Our work is grounded in listening and honest feedback. We keep the process transparent so every step makes sense.
+            </p>
+          </div>
+        </div>
+        <div className="mt-12 grid gap-6 md:grid-cols-3">
+          {[
+            {
+              title: "Human-first",
+              text: "We build for people, not for buzzwords.",
+            },
+            {
+              title: "Focused delivery",
+              text: "We ship only what matters and make it feel great.",
+            },
+            {
+              title: "Long-term care",
+              text: "We stay close and improve what we deliver.",
+            },
+          ].map((item) => (
+            <div key={item.title} className="rounded-3xl border border-slate-200 bg-white/80 p-6 shadow-sm">
+              <h3 className="text-lg font-semibold text-slate-900">{item.title}</h3>
+              <p className="mt-3 text-slate-600">{item.text}</p>
             </div>
-        </section>
+          ))}
+        </div>
+      </section>
 
-        <Divider className="my-12" />
-
-        {/* Showcase Section Placeholder - REMOVED */}
-        {/*
-        <section id="showcase" className="py-12 text-center scroll-mt-20">
-          <h2 className="text-4xl font-semibold mb-8 text-primary">Showcase Progetti</h2>
-          <Card className="shadow-lg">
-            <CardBody className="p-8 md:p-12">
-              <p className="text-default-600 text-xl mb-6">
-                Qui verranno visualizzate le slide dei miei progetti e dei miei collaboratori.
-              </p>
-              <div className="mt-4 h-80 bg-default-100 rounded-lg flex items-center justify-center border-2 border-dashed border-default-300">
-                <p className="text-default-400 text-lg">(Slot per galleria immagini/carousel)</p>
+      <section id="demos" className="max-w-6xl mx-auto px-6 py-20">
+        <div className="flex flex-wrap items-end justify-between gap-6">
+          <div>
+            <p className="text-xs uppercase tracking-[0.35em] text-slate-500">Demo space</p>
+            <h2 className="font-display text-3xl md:text-4xl text-slate-900 mt-4">
+              Proof through working products.
+            </h2>
+          </div>
+          <p className="max-w-xl text-slate-600 text-lg">
+            Here you can explore early versions of what we build. Each demo is a living example of our approach.
+          </p>
+        </div>
+        <div className="mt-12 grid gap-6 md:grid-cols-3">
+          {demos.map((demo) => (
+            <div key={demo.name} className="flex h-full flex-col rounded-3xl border border-slate-200 bg-white/90 p-6 shadow-sm">
+              <div className="flex items-center justify-between text-xs uppercase tracking-[0.25em] text-slate-500">
+                <span>{demo.status}</span>
               </div>
-            </CardBody>
-          </Card>
-        </section>
-
-        <Divider className="my-12" />
-        */}
-      </main>
-
-      {/* Footer */}
-      <footer className="bg-default-50 py-10 mt-auto border-t border-default-200">
-        <div className="container mx-auto px-6 text-center text-default-700">
-          <div className="grid md:grid-cols-3 gap-8 mb-8 items-start">
-            <div className="text-center md:text-left">
-              <div className="inline-flex items-center mb-3">
-                <Image
-                  src="/riskfreetech_logo.png"
-                  alt="RiskFreeTech Logo"
-                  width={32}
-                  height={32}
-                  className="object-contain"
-                />
-                <h3 className="text-xl font-bold ml-2">Risk Free Technologies</h3>
-              </div>
-              <p className="text-sm">Soluzioni di automazione per un futuro efficiente. Semplifichiamo la complessità, acceleriamo la crescita.</p>
+              <h3 className="mt-4 text-xl font-semibold text-slate-900">{demo.name}</h3>
+              <p className="mt-3 text-slate-600 flex-1">{demo.summary}</p>
+              <a
+                href={demo.href}
+                target={demo.external ? "_blank" : undefined}
+                rel={demo.external ? "noreferrer" : undefined}
+                className="mt-6 inline-flex items-center justify-center rounded-full border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-700 hover:border-teal-700 hover:text-teal-700 transition-colors"
+              >
+                {demo.cta}
+              </a>
             </div>
+          ))}
+        </div>
+      </section>
+
+      <section id="approach" className="max-w-6xl mx-auto px-6 py-20">
+        <div className="grid gap-10 lg:grid-cols-[1fr_1.2fr] items-center">
+          <div className="rounded-[32px] border border-slate-200 bg-white/90 p-8 shadow-xl shadow-slate-900/10">
+            <p className="text-xs uppercase tracking-[0.35em] text-slate-500">What we can build</p>
+            <h2 className="font-display text-3xl md:text-4xl text-slate-900 mt-4">
+              Tools that simplify the workday.
+            </h2>
+            <p className="mt-6 text-slate-600 text-lg">
+              We help teams organize their work, connect their information, and turn ideas into practical results.
+              No jargon, just clear solutions that make sense.
+            </p>
+            <div className="mt-8 grid gap-4 text-sm text-slate-600">
+              <div className="rounded-2xl border border-slate-200 bg-emerald-50/70 px-4 py-3">
+                Custom dashboards and simple workflows
+              </div>
+              <div className="rounded-2xl border border-slate-200 bg-amber-50/70 px-4 py-3">
+                Clean interfaces that keep people aligned
+              </div>
+              <div className="rounded-2xl border border-slate-200 bg-sky-50/70 px-4 py-3">
+                Helpful automation for everyday tasks
+              </div>
+            </div>
+          </div>
+          <div>
+            <p className="text-xs uppercase tracking-[0.35em] text-slate-500">How we work</p>
+            <h2 className="font-display text-3xl md:text-4xl text-slate-900 mt-4">
+              A steady, shared process.
+            </h2>
+            <div className="mt-8 space-y-5">
+              {steps.map((step, index) => (
+                <div key={step.title} className="flex gap-4">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-full border border-slate-300 text-sm font-semibold text-slate-700">
+                    {String(index + 1).padStart(2, "0")}
+                  </div>
+                  <div>
+                    <h3 className="text-lg font-semibold text-slate-900">{step.title}</h3>
+                    <p className="text-slate-600 mt-2">{step.description}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact" className="max-w-6xl mx-auto px-6 pb-24">
+        <div className="rounded-[36px] bg-slate-900 px-8 py-12 text-white shadow-2xl shadow-slate-900/20 md:px-14">
+          <div className="flex flex-wrap items-center justify-between gap-8">
             <div>
-              <h3 className="text-lg font-semibold mb-3">Link Rapidi</h3>
-              <ul className="space-y-2 text-sm">
-                <li><Link href="#hero" size="sm" color="foreground">Home</Link></li>
-                <li><Link href="#about" size="sm" color="foreground">Chi Siamo</Link></li>
-                <li><Link href="#services" size="sm" color="foreground">Servizi</Link></li>
-                <li><Link href="/login" size="sm" color="primary" className="font-semibold">Area Clienti</Link></li>
-              </ul>
+              <p className="text-xs uppercase tracking-[0.35em] text-slate-300">Ready to start</p>
+              <h2 className="font-display text-3xl md:text-4xl mt-4">
+                Tell us where you want to go.
+              </h2>
+              <p className="mt-4 text-slate-300 text-lg max-w-xl">
+                We’re shaping the next version of Risk Free Technologies. If you have an idea, we’ll help you
+                turn it into a clear plan and a working product.
+              </p>
             </div>
-            <div className="text-center md:text-left">
-              <h3 className="text-lg font-semibold mb-3">Informazioni</h3>
-              <ul className="space-y-1 text-sm">
-                <li>© 2025 – Tutti i diritti riservati.</li>
-                <li>Risk Free Technologies è una sezione di Risk Free</li>
-                <li>Via Senatore Mario Pedini 18,</li>
-                <li>25018 – Montichiari – BS.</li>
-                <li>P.iva: 04568210985</li>
-                <li>Mail: energiariskfree@gmail.com</li>
-                <li className="mt-3">Consulente Informatico: Massimo Burigana</li>
-                <li>Mail: max.burigana@gmail.com</li>
-              </ul>
+            <div className="flex flex-col gap-4">
+              <a
+                href="/login"
+                className="rounded-full bg-white px-6 py-3 text-sm font-semibold text-slate-900 text-center hover:bg-slate-100 transition-colors"
+              >
+                Client access
+              </a>
+              <a
+                href="mailto:hello@riskfreetech.it"
+                className="rounded-full border border-white/40 px-6 py-3 text-sm font-semibold text-white text-center hover:border-white transition-colors"
+              >
+                Send a message
+              </a>
             </div>
+          </div>
+        </div>
+      </section>
+
+      <footer className="border-t border-slate-200 bg-white/70">
+        <div className="max-w-6xl mx-auto px-6 py-10 grid gap-8 md:grid-cols-3 text-sm text-slate-600">
+          <div>
+            <p className="text-slate-900 font-semibold">Risk Free Technologies</p>
+            <p className="mt-3">
+              Building calm, dependable digital foundations for teams of every size.
+            </p>
+          </div>
+          <div>
+            <p className="text-slate-900 font-semibold">Explore</p>
+            <div className="mt-3 flex flex-col gap-2">
+              <a href="#vision" className="hover:text-slate-900">Vision</a>
+              <a href="#demos" className="hover:text-slate-900">Demos</a>
+              <a href="#approach" className="hover:text-slate-900">Approach</a>
+            </div>
+          </div>
+          <div>
+            <p className="text-slate-900 font-semibold">Get in touch</p>
+            <p className="mt-3">hello@riskfreetech.it</p>
+            <p className="mt-1">Based in Italy, working remotely worldwide.</p>
           </div>
         </div>
       </footer>

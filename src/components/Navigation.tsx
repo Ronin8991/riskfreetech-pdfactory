@@ -1,22 +1,29 @@
 'use client';
 
 import { useSession, signOut } from 'next-auth/react';
+import { usePathname } from 'next/navigation';
 import { Button, Navbar, NavbarBrand, NavbarContent, NavbarItem, Link, Dropdown, DropdownTrigger, DropdownMenu, DropdownItem } from '@heroui/react';
 import Image from 'next/image';
 import { UserIcon, MenuIcon } from 'lucide-react';
 
 export default function Navigation() {
   const { data: session } = useSession();
+  const pathname = usePathname();
+  const isHome = pathname === '/';
+
+  if (isHome) {
+    return null;
+  }
 
   const getAgencyUrl = (agencyName: string) => {
     return `/${agencyName.toLowerCase().replace(/\s+/g, '')}`;
   };
 
-  const dropdownMenuClass = "bg-[#2C3E50] text-white relative right-[5px]"; // Class for dropdown background, text, and 1px left shift
-  const dropdownItemClass = "text-white hover:bg-gray-600 px-3 py-1.5 rounded-md transition-colors block w-full text-left"; // Class for dropdown items
+  const dropdownMenuClass = "bg-[#1f2937] text-white relative right-[5px]";
+  const dropdownItemClass = "text-white hover:bg-gray-600 px-3 py-1.5 rounded-md transition-colors block w-full text-left";
 
   return (
-    <Navbar className="sticky top-0 z-50 bg-[#2C3E50] text-white py-2">
+    <Navbar className="sticky top-0 z-50 bg-[#1f2937] text-white py-2">
       <NavbarBrand>
         <Link href="/" className="font-bold text-inherit flex items-center gap-2 text-white hover:bg-gray-600 px-3 py-1.5 rounded-md transition-colors">
           <Image
