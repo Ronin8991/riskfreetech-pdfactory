@@ -269,12 +269,12 @@ export default function HomePage() {
               </p>
             </div>
             <div className="flex flex-col gap-4">
-              <a
+              <Link
                 href="/login"
                 className="rounded-full bg-white px-6 py-3 text-sm font-semibold text-slate-900 text-center hover:bg-slate-100 transition-colors"
               >
                 Client access
-              </a>
+              </Link>
               <a
                 href="mailto:hello@riskfreetech.it"
                 className="rounded-full border border-white/40 px-6 py-3 text-sm font-semibold text-white text-center hover:border-white transition-colors"
