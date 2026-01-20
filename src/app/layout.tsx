@@ -30,7 +30,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en">
+    <html lang="it">
       <body className={`${spaceGrotesk.variable} ${fraunces.variable} antialiased`}>
         <SessionProvider>
           <Providers>

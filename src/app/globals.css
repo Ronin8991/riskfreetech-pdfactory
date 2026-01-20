@@ -1,10 +1,10 @@
 @import "tailwindcss";
 
 :root {
-  --background: #f6f1e9;
-  --foreground: #0f172a;
-  --accent: #0f766e;
-  --accent-soft: #e6f4f1;
+  --background: #0b1120;
+  --foreground: #e2e8f0;
+  --accent: #2dd4bf;
+  --accent-soft: #0f172a;
 }
 
 @theme inline {
@@ -27,17 +27,17 @@ body {
 
 .gradient-wash {
   background:
-    radial-gradient(1200px 500px at 10% -10%, rgba(15, 118, 110, 0.18), transparent 60%),
-    radial-gradient(900px 600px at 90% 10%, rgba(14, 116, 144, 0.12), transparent 55%),
-    linear-gradient(180deg, #f6f1e9 0%, #ffffff 55%, #f7f4ee 100%);
+    radial-gradient(1200px 500px at 10% -10%, rgba(45, 212, 191, 0.18), transparent 60%),
+    radial-gradient(900px 600px at 90% 10%, rgba(56, 189, 248, 0.12), transparent 55%),
+    linear-gradient(180deg, #0b1120 0%, #0f172a 55%, #0b1220 100%);
 }
 
 .grid-fade {
   background-image:
-    linear-gradient(rgba(15, 118, 110, 0.06) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(15, 118, 110, 0.06) 1px, transparent 1px);
+    linear-gradient(rgba(45, 212, 191, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(45, 212, 191, 0.08) 1px, transparent 1px);
   background-size: 56px 56px;
-  mask-image: radial-gradient(circle at 20% 0%, rgba(0, 0, 0, 0.6), transparent 70%);
+  mask-image: radial-gradient(circle at 20% 0%, rgba(0, 0, 0, 0.75), transparent 70%);
 }
 
 .fade-up {

@@ -4,46 +4,46 @@ import Link from "next/link";
 const demos = [
   {
     name: "QuickRead",
-    summary: "A fast reader for clean, focused content.",
-    status: "Live demo",
+    summary: "Un lettore rapido per contenuti chiari e senza distrazioni.",
+    status: "Demo live",
     href: "https://quickread.nervapp.it",
-    cta: "Open demo",
+    cta: "Apri demo",
     external: true,
   },
   {
     name: "Espo CRM (Demo)",
-    summary: "A simple workspace for contacts, leads, and tasks.",
-    status: "In preparation",
+    summary: "Uno spazio semplice per contatti, lead e attività.",
+    status: "In preparazione",
     href: "#contact",
-    cta: "Request access",
+    cta: "Richiedi accesso",
     external: false,
   },
   {
     name: "FileFlow",
-    summary: "Take PDF, DOCX, or JPG files and convert, merge, split, reorder, or export them.",
-    status: "Concept demo",
+    summary: "Prendi PDF, DOCX o JPG e converti, unisci, dividi, riordina o esporta.",
+    status: "Demo concept",
     href: "#contact",
-    cta: "Get updates",
+    cta: "Ricevi aggiornamenti",
     external: false,
   },
 ];
 
 const steps = [
   {
-    title: "Listen first",
-    description: "We start by understanding your goals and the people you serve.",
+    title: "Ascolto iniziale",
+    description: "Partiamo dai tuoi obiettivi e dalle persone a cui ti rivolgi.",
   },
   {
-    title: "Shape the plan",
-    description: "We outline a path that keeps costs, time, and effort balanced.",
+    title: "Definiamo il percorso",
+    description: "Costruiamo un piano che bilancia costi, tempi e impegno.",
   },
   {
-    title: "Build together",
-    description: "We share progress early so you can guide the direction.",
+    title: "Costruiamo insieme",
+    description: "Condividiamo i progressi da subito per guidare la direzione.",
   },
   {
-    title: "Grow with you",
-    description: "We keep refining as your needs evolve.",
+    title: "Cresciamo con te",
+    description: "Miglioriamo nel tempo seguendo l’evoluzione delle esigenze.",
   },
 ];
 
@@ -63,71 +63,71 @@ export default function HomePage() {
                 className="rounded-full bg-white/80 p-1"
               />
               <div className="leading-tight">
-                <p className="text-sm uppercase tracking-[0.3em] text-slate-500">Risk Free</p>
-                <p className="text-lg font-semibold text-slate-900">Technologies</p>
+              <p className="text-sm uppercase tracking-[0.3em] text-slate-400">Risk Free</p>
+              <p className="text-lg font-semibold text-slate-100">Technologies</p>
               </div>
             </Link>
-            <div className="flex flex-wrap items-center gap-4 text-sm text-slate-600">
-              <a href="#vision" className="hover:text-slate-900 transition-colors">Vision</a>
-              <a href="#demos" className="hover:text-slate-900 transition-colors">Demos</a>
-              <a href="#approach" className="hover:text-slate-900 transition-colors">Approach</a>
-              <a href="#contact" className="rounded-full border border-slate-300 px-4 py-2 text-slate-700 hover:border-slate-500 hover:text-slate-900 transition-colors">
-                Let’s talk
+            <div className="flex flex-wrap items-center gap-4 text-sm text-slate-300">
+              <a href="#vision" className="hover:text-white transition-colors">Visione</a>
+              <a href="#demos" className="hover:text-white transition-colors">Demo</a>
+              <a href="#approach" className="hover:text-white transition-colors">Metodo</a>
+              <a href="#contact" className="rounded-full border border-slate-600 px-4 py-2 text-slate-200 hover:border-slate-300 hover:text-white transition-colors">
+                Parliamone
               </a>
             </div>
           </nav>
 
           <div className="mt-16 grid gap-10 lg:grid-cols-[1.2fr_0.8fr] items-center">
             <div className="fade-up">
-              <p className="text-xs uppercase tracking-[0.35em] text-slate-500">Digital foundations</p>
-              <h1 className="font-display text-4xl md:text-6xl text-slate-900 mt-4 leading-tight">
-                A calm, reliable base for your next big move.
+              <p className="text-xs uppercase tracking-[0.35em] text-slate-400">Fondamenta digitali</p>
+              <h1 className="font-display text-4xl md:text-6xl text-slate-100 mt-4 leading-tight">
+                Una base solida e serena per il tuo prossimo passo.
               </h1>
-              <p className="text-lg text-slate-600 mt-6 max-w-xl">
-                We design and build simple, thoughtful tools that help you move faster without losing control.
-                Clear processes, clean interfaces, and technology that stays out of the way.
+              <p className="text-lg text-slate-300 mt-6 max-w-xl">
+                Progettiamo strumenti semplici e curati che ti aiutano a muoverti più veloce senza perdere il controllo.
+                Processi chiari, interfacce pulite e tecnologia che resta discreta.
               </p>
               <div className="mt-8 flex flex-wrap items-center gap-4">
                 <a
                   href="#demos"
-                  className="rounded-full bg-teal-700 px-6 py-3 text-white text-sm font-semibold shadow-lg shadow-teal-700/20 hover:bg-teal-800 transition-colors"
+                  className="rounded-full bg-teal-400/20 px-6 py-3 text-white text-sm font-semibold shadow-lg shadow-teal-500/20 hover:bg-teal-400/30 transition-colors border border-teal-300/30"
                 >
-                  Explore demos
+                  Scopri le demo
                 </a>
                 <a
                   href="#contact"
-                  className="rounded-full border border-slate-400 px-6 py-3 text-sm font-semibold text-slate-700 hover:border-slate-700 hover:text-slate-900 transition-colors"
+                  className="rounded-full border border-slate-600 px-6 py-3 text-sm font-semibold text-slate-200 hover:border-slate-300 hover:text-white transition-colors"
                 >
-                  Start a conversation
+                  Inizia una conversazione
                 </a>
               </div>
-              <div className="mt-10 grid gap-4 sm:grid-cols-3 text-sm text-slate-600">
-                <div className="rounded-2xl border border-slate-200 bg-white/70 p-4">
-                  Fast to launch
+              <div className="mt-10 grid gap-4 sm:grid-cols-3 text-sm text-slate-300">
+                <div className="rounded-2xl border border-slate-700 bg-slate-900/40 p-4">
+                  Pronto in fretta
                 </div>
-                <div className="rounded-2xl border border-slate-200 bg-white/70 p-4">
-                  Easy to use
+                <div className="rounded-2xl border border-slate-700 bg-slate-900/40 p-4">
+                  Facile da usare
                 </div>
-                <div className="rounded-2xl border border-slate-200 bg-white/70 p-4">
-                  Built to last
+                <div className="rounded-2xl border border-slate-700 bg-slate-900/40 p-4">
+                  Costruito per durare
                 </div>
               </div>
             </div>
             <div className="fade-up-delay">
-              <div className="relative rounded-[28px] border border-slate-200 bg-white/80 p-6 shadow-2xl shadow-slate-900/10">
-                <div className="absolute -top-6 -right-6 h-24 w-24 rounded-full bg-amber-200/70 blur-2xl" aria-hidden="true" />
+              <div className="relative rounded-[28px] border border-slate-700 bg-slate-900/60 p-6 shadow-2xl shadow-black/40">
+                <div className="absolute -top-6 -right-6 h-24 w-24 rounded-full bg-teal-400/40 blur-2xl" aria-hidden="true" />
                 <div className="space-y-6">
                   <div>
-                    <p className="text-xs uppercase tracking-[0.3em] text-slate-500">Mission</p>
-                    <p className="mt-3 text-lg text-slate-800">
-                      Turn ideas into clear, usable products that help people work better.
+                    <p className="text-xs uppercase tracking-[0.3em] text-slate-400">Missione</p>
+                    <p className="mt-3 text-lg text-slate-100">
+                      Trasformare idee in prodotti chiari e facili, che aiutano a lavorare meglio.
                     </p>
                   </div>
-                  <div className="h-px bg-slate-200" />
+                  <div className="h-px bg-slate-700" />
                   <div>
-                    <p className="text-xs uppercase tracking-[0.3em] text-slate-500">Vision</p>
-                    <p className="mt-3 text-lg text-slate-800">
-                      A world where technology feels friendly, dependable, and human.
+                    <p className="text-xs uppercase tracking-[0.3em] text-slate-400">Visione</p>
+                    <p className="mt-3 text-lg text-slate-100">
+                      Un mondo in cui la tecnologia è amichevole, affidabile e umana.
                     </p>
                   </div>
                 </div>
@@ -140,38 +140,38 @@ export default function HomePage() {
       <section id="vision" className="max-w-6xl mx-auto px-6 py-20">
         <div className="grid gap-10 md:grid-cols-2 items-start">
           <div>
-            <p className="text-xs uppercase tracking-[0.35em] text-slate-500">What we stand for</p>
-            <h2 className="font-display text-3xl md:text-4xl text-slate-900 mt-4">
-              Simple experiences that earn trust.
+            <p className="text-xs uppercase tracking-[0.35em] text-slate-400">I nostri valori</p>
+            <h2 className="font-display text-3xl md:text-4xl text-slate-100 mt-4">
+              Esperienze semplici che creano fiducia.
             </h2>
           </div>
-          <div className="space-y-6 text-slate-600 text-lg">
+          <div className="space-y-6 text-slate-300 text-lg">
             <p>
-              We focus on clarity. That means clean design, straightforward flows, and tools that feel familiar from day one.
+              Ci concentriamo sulla chiarezza: design pulito, flussi lineari e strumenti che si capiscono subito.
             </p>
             <p>
-              Our work is grounded in listening and honest feedback. We keep the process transparent so every step makes sense.
+              Lavoriamo con ascolto e feedback sinceri. Il processo resta trasparente, così ogni passo ha senso.
             </p>
           </div>
         </div>
         <div className="mt-12 grid gap-6 md:grid-cols-3">
           {[
             {
-              title: "Human-first",
-              text: "We build for people, not for buzzwords.",
+              title: "Al centro le persone",
+              text: "Costruiamo per le persone, non per le mode.",
             },
             {
-              title: "Focused delivery",
-              text: "We ship only what matters and make it feel great.",
+              title: "Consegna essenziale",
+              text: "Rilasciamo ciò che conta e lo rendiamo piacevole.",
             },
             {
-              title: "Long-term care",
-              text: "We stay close and improve what we deliver.",
+              title: "Cura nel tempo",
+              text: "Restiamo vicini e miglioriamo ciò che consegniamo.",
             },
           ].map((item) => (
-            <div key={item.title} className="rounded-3xl border border-slate-200 bg-white/80 p-6 shadow-sm">
-              <h3 className="text-lg font-semibold text-slate-900">{item.title}</h3>
-              <p className="mt-3 text-slate-600">{item.text}</p>
+            <div key={item.title} className="rounded-3xl border border-slate-700 bg-slate-900/60 p-6 shadow-sm">
+              <h3 className="text-lg font-semibold text-slate-100">{item.title}</h3>
+              <p className="mt-3 text-slate-300">{item.text}</p>
             </div>
           ))}
         </div>
@@ -180,28 +180,28 @@ export default function HomePage() {
       <section id="demos" className="max-w-6xl mx-auto px-6 py-20">
         <div className="flex flex-wrap items-end justify-between gap-6">
           <div>
-            <p className="text-xs uppercase tracking-[0.35em] text-slate-500">Demo space</p>
-            <h2 className="font-display text-3xl md:text-4xl text-slate-900 mt-4">
-              Proof through working products.
+            <p className="text-xs uppercase tracking-[0.35em] text-slate-400">Area demo</p>
+            <h2 className="font-display text-3xl md:text-4xl text-slate-100 mt-4">
+              La prova è nel prodotto.
             </h2>
           </div>
-          <p className="max-w-xl text-slate-600 text-lg">
-            Here you can explore early versions of what we build. Each demo is a living example of our approach.
+          <p className="max-w-xl text-slate-300 text-lg">
+            Qui trovi le versioni iniziali di ciò che creiamo. Ogni demo è un esempio concreto del nostro metodo.
           </p>
         </div>
         <div className="mt-12 grid gap-6 md:grid-cols-3">
           {demos.map((demo) => (
-            <div key={demo.name} className="flex h-full flex-col rounded-3xl border border-slate-200 bg-white/90 p-6 shadow-sm">
-              <div className="flex items-center justify-between text-xs uppercase tracking-[0.25em] text-slate-500">
+            <div key={demo.name} className="flex h-full flex-col rounded-3xl border border-slate-700 bg-slate-900/60 p-6 shadow-sm">
+              <div className="flex items-center justify-between text-xs uppercase tracking-[0.25em] text-slate-400">
                 <span>{demo.status}</span>
               </div>
-              <h3 className="mt-4 text-xl font-semibold text-slate-900">{demo.name}</h3>
-              <p className="mt-3 text-slate-600 flex-1">{demo.summary}</p>
+              <h3 className="mt-4 text-xl font-semibold text-slate-100">{demo.name}</h3>
+              <p className="mt-3 text-slate-300 flex-1">{demo.summary}</p>
               <a
                 href={demo.href}
                 target={demo.external ? "_blank" : undefined}
                 rel={demo.external ? "noreferrer" : undefined}
-                className="mt-6 inline-flex items-center justify-center rounded-full border border-slate-300 px-4 py-2 text-sm font-semibold text-slate-700 hover:border-teal-700 hover:text-teal-700 transition-colors"
+                className="mt-6 inline-flex items-center justify-center rounded-full border border-slate-600 px-4 py-2 text-sm font-semibold text-slate-200 hover:border-teal-300 hover:text-teal-200 transition-colors"
               >
                 {demo.cta}
               </a>
@@ -212,41 +212,41 @@ export default function HomePage() {
 
       <section id="approach" className="max-w-6xl mx-auto px-6 py-20">
         <div className="grid gap-10 lg:grid-cols-[1fr_1.2fr] items-center">
-          <div className="rounded-[32px] border border-slate-200 bg-white/90 p-8 shadow-xl shadow-slate-900/10">
-            <p className="text-xs uppercase tracking-[0.35em] text-slate-500">What we can build</p>
-            <h2 className="font-display text-3xl md:text-4xl text-slate-900 mt-4">
-              Tools that simplify the workday.
+          <div className="rounded-[32px] border border-slate-700 bg-slate-900/70 p-8 shadow-xl shadow-black/40">
+            <p className="text-xs uppercase tracking-[0.35em] text-slate-400">Cosa possiamo creare</p>
+            <h2 className="font-display text-3xl md:text-4xl text-slate-100 mt-4">
+              Strumenti che semplificano il lavoro.
             </h2>
-            <p className="mt-6 text-slate-600 text-lg">
-              We help teams organize their work, connect their information, and turn ideas into practical results.
-              No jargon, just clear solutions that make sense.
+            <p className="mt-6 text-slate-300 text-lg">
+              Aiutiamo i team a organizzare il lavoro, collegare le informazioni e trasformare le idee in risultati concreti.
+              Niente gergo, solo soluzioni chiare.
             </p>
-            <div className="mt-8 grid gap-4 text-sm text-slate-600">
-              <div className="rounded-2xl border border-slate-200 bg-emerald-50/70 px-4 py-3">
-                Custom dashboards and simple workflows
+            <div className="mt-8 grid gap-4 text-sm text-slate-300">
+              <div className="rounded-2xl border border-emerald-900/60 bg-emerald-950/50 px-4 py-3">
+                Dashboard su misura e flussi semplici
               </div>
-              <div className="rounded-2xl border border-slate-200 bg-amber-50/70 px-4 py-3">
-                Clean interfaces that keep people aligned
+              <div className="rounded-2xl border border-amber-900/60 bg-amber-950/50 px-4 py-3">
+                Interfacce pulite che tengono allineati
               </div>
-              <div className="rounded-2xl border border-slate-200 bg-sky-50/70 px-4 py-3">
-                Helpful automation for everyday tasks
+              <div className="rounded-2xl border border-sky-900/60 bg-sky-950/50 px-4 py-3">
+                Automazioni utili per il lavoro di ogni giorno
               </div>
             </div>
           </div>
           <div>
-            <p className="text-xs uppercase tracking-[0.35em] text-slate-500">How we work</p>
-            <h2 className="font-display text-3xl md:text-4xl text-slate-900 mt-4">
-              A steady, shared process.
+            <p className="text-xs uppercase tracking-[0.35em] text-slate-400">Come lavoriamo</p>
+            <h2 className="font-display text-3xl md:text-4xl text-slate-100 mt-4">
+              Un processo stabile e condiviso.
             </h2>
             <div className="mt-8 space-y-5">
               {steps.map((step, index) => (
                 <div key={step.title} className="flex gap-4">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-full border border-slate-300 text-sm font-semibold text-slate-700">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-full border border-slate-600 text-sm font-semibold text-slate-200">
                     {String(index + 1).padStart(2, "0")}
                   </div>
                   <div>
-                    <h3 className="text-lg font-semibold text-slate-900">{step.title}</h3>
-                    <p className="text-slate-600 mt-2">{step.description}</p>
+                    <h3 className="text-lg font-semibold text-slate-100">{step.title}</h3>
+                    <p className="text-slate-300 mt-2">{step.description}</p>
                   </div>
                 </div>
               ))}
@@ -256,56 +256,56 @@ export default function HomePage() {
       </section>
 
       <section id="contact" className="max-w-6xl mx-auto px-6 pb-24">
-        <div className="rounded-[36px] bg-slate-900 px-8 py-12 text-white shadow-2xl shadow-slate-900/20 md:px-14">
+        <div className="rounded-[36px] bg-slate-950 px-8 py-12 text-white shadow-2xl shadow-black/40 md:px-14">
           <div className="flex flex-wrap items-center justify-between gap-8">
             <div>
-              <p className="text-xs uppercase tracking-[0.35em] text-slate-300">Ready to start</p>
+              <p className="text-xs uppercase tracking-[0.35em] text-slate-300">Pronti a partire</p>
               <h2 className="font-display text-3xl md:text-4xl mt-4">
-                Tell us where you want to go.
+                Raccontaci dove vuoi arrivare.
               </h2>
               <p className="mt-4 text-slate-300 text-lg max-w-xl">
-                We’re shaping the next version of Risk Free Technologies. If you have an idea, we’ll help you
-                turn it into a clear plan and a working product.
+                Stiamo costruendo la prossima versione di Risk Free Technologies. Se hai un’idea, ti aiutiamo
+                a trasformarla in un piano chiaro e in un prodotto reale.
               </p>
             </div>
             <div className="flex flex-col gap-4">
               <Link
                 href="/login"
-                className="rounded-full bg-white px-6 py-3 text-sm font-semibold text-slate-900 text-center hover:bg-slate-100 transition-colors"
+                className="rounded-full bg-white px-6 py-3 text-sm font-semibold text-slate-900 text-center hover:bg-slate-200 transition-colors"
               >
-                Client access
+                Accesso clienti
               </Link>
               <a
                 href="mailto:hello@riskfreetech.it"
                 className="rounded-full border border-white/40 px-6 py-3 text-sm font-semibold text-white text-center hover:border-white transition-colors"
               >
-                Send a message
+                Invia un messaggio
               </a>
             </div>
           </div>
         </div>
       </section>
 
-      <footer className="border-t border-slate-200 bg-white/70">
-        <div className="max-w-6xl mx-auto px-6 py-10 grid gap-8 md:grid-cols-3 text-sm text-slate-600">
+      <footer className="border-t border-slate-800 bg-slate-950/60">
+        <div className="max-w-6xl mx-auto px-6 py-10 grid gap-8 md:grid-cols-3 text-sm text-slate-300">
           <div>
-            <p className="text-slate-900 font-semibold">Risk Free Technologies</p>
+            <p className="text-slate-100 font-semibold">Risk Free Technologies</p>
             <p className="mt-3">
-              Building calm, dependable digital foundations for teams of every size.
+              Costruiamo fondamenta digitali serene e affidabili per realtà di ogni dimensione.
             </p>
           </div>
           <div>
-            <p className="text-slate-900 font-semibold">Explore</p>
+            <p className="text-slate-100 font-semibold">Esplora</p>
             <div className="mt-3 flex flex-col gap-2">
-              <a href="#vision" className="hover:text-slate-900">Vision</a>
-              <a href="#demos" className="hover:text-slate-900">Demos</a>
-              <a href="#approach" className="hover:text-slate-900">Approach</a>
+              <a href="#vision" className="hover:text-white">Visione</a>
+              <a href="#demos" className="hover:text-white">Demo</a>
+              <a href="#approach" className="hover:text-white">Metodo</a>
             </div>
           </div>
           <div>
-            <p className="text-slate-900 font-semibold">Get in touch</p>
+            <p className="text-slate-100 font-semibold">Contatti</p>
             <p className="mt-3">hello@riskfreetech.it</p>
-            <p className="mt-1">Based in Italy, working remotely worldwide.</p>
+            <p className="mt-1">Base in Italia, operiamo da remoto ovunque.</p>
           </div>
         </div>
       </footer>
